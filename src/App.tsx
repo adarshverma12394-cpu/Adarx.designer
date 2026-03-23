@@ -73,23 +73,23 @@ const PORTFOLIO_ITEMS = [
 const FloatingShapes = () => {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-      {[...Array(6)].map((_, i) => (
+      {[...Array(3)].map((_, i) => (
         <motion.div
           key={i}
-          className="absolute rounded-full bg-linear-to-r from-primary/10 to-secondary/10 blur-3xl"
+          className="absolute rounded-full bg-linear-to-r from-primary/5 to-secondary/5 blur-2xl transform-gpu"
           style={{
-            width: Math.random() * 400 + 200,
-            height: Math.random() * 400 + 200,
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
+            width: 400 + i * 100,
+            height: 400 + i * 100,
+            left: `${10 + i * 30}%`,
+            top: `${20 + i * 20}%`,
           }}
           animate={{
-            x: [0, Math.random() * 100 - 50, 0],
-            y: [0, Math.random() * 100 - 50, 0],
-            scale: [1, 1.2, 1],
+            x: [0, 30, 0],
+            y: [0, 50, 0],
+            scale: [1, 1.1, 1],
           }}
           transition={{
-            duration: Math.random() * 10 + 10,
+            duration: 15 + i * 5,
             repeat: Infinity,
             ease: "linear",
           }}
@@ -114,10 +114,10 @@ const Hero = () => {
       {/* Background Text: Adarsh Designer */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden">
         <motion.h2 
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 0.03, scale: 1 }}
-          transition={{ duration: 2 }}
-          className="text-[20vw] font-display font-black whitespace-nowrap text-slate-900 select-none"
+          transition={{ duration: 2.5, ease: "easeOut" }}
+          className="text-[20vw] font-display font-black whitespace-nowrap text-slate-900 select-none transform-gpu"
         >
           ADARSH DESIGNER
         </motion.h2>
@@ -127,8 +127,8 @@ const Hero = () => {
       <div className="absolute top-1/2 -translate-y-1/2 w-full pointer-events-none z-0 opacity-5">
         <motion.div 
           animate={{ x: ["0%", "-50%"] }}
-          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-          className="flex whitespace-nowrap text-[15vh] font-display font-bold uppercase tracking-widest"
+          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+          className="flex whitespace-nowrap text-[15vh] font-display font-bold uppercase tracking-widest transform-gpu"
         >
           <span className="mx-8">PORTFOLIO • CREATIVE • DESIGN • IMPACT • VISUALS • </span>
           <span className="mx-8">PORTFOLIO • CREATIVE • DESIGN • IMPACT • VISUALS • </span>
@@ -137,27 +137,27 @@ const Hero = () => {
 
       <div className="container mx-auto px-6 relative z-10 text-center max-w-5xl">
         <motion.div
-          initial={{ y: 20, opacity: 0 }}
+          initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
         >
           <motion.div
-            initial={{ scale: 0.5, opacity: 0 }}
+            initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            transition={{ duration: 1, ease: "easeOut" }}
             className="flex justify-center mb-8"
           >
             <img 
               src={LOGO_URL} 
               alt="Adrax Logo" 
-              className="w-32 h-32 md:w-48 md:h-48 object-contain drop-shadow-2xl"
+              className="w-32 h-32 md:w-48 md:h-48 object-contain drop-shadow-2xl transform-gpu"
               referrerPolicy="no-referrer"
             />
           </motion.div>
           <motion.h1 
-            initial={{ scale: 0.9, opacity: 0 }}
+            initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
+            transition={{ duration: 1, ease: "easeOut", delay: 0.1 }}
             className="text-6xl md:text-9xl font-display font-extrabold tracking-tighter mb-6"
           >
             ADRAX.<span className="gradient-text">DESIGNER</span>
@@ -165,23 +165,23 @@ const Hero = () => {
           <motion.p 
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+            transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
             className="text-xl md:text-3xl text-slate-600 font-medium mb-12 max-w-3xl mx-auto"
           >
             Crafting visuals that get <span className="font-bold text-slate-900 italic underline decoration-secondary">REAL ENGAGEMENT</span>
           </motion.p>
           
           <motion.div 
-            initial={{ y: 30, opacity: 0 }}
+            initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16"
           >
             {stats.map((stat, i) => (
               <motion.div
                 key={i}
                 whileHover={{ y: -10, scale: 1.05 }}
-                className="p-6 bg-white/50 backdrop-blur-sm rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50 flex flex-col items-center"
+                className="p-6 bg-white/50 backdrop-blur-sm rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50 flex flex-col items-center transform-gpu"
               >
                 <div className="mb-3 p-3 bg-primary/10 rounded-2xl">
                   {stat.icon}
@@ -195,22 +195,22 @@ const Hero = () => {
           <motion.div 
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
+            transition={{ duration: 1, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col sm:flex-row items-center justify-center gap-6"
           >
             <motion.a 
               href="#contact"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-10 py-5 gradient-bg text-white font-bold text-lg rounded-full shadow-2xl shadow-primary/30 flex items-center gap-2"
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              className="px-10 py-5 gradient-bg text-white font-bold text-lg rounded-full shadow-2xl shadow-primary/30 flex items-center gap-2 transform-gpu"
             >
               Get Started <ArrowRight size={22} />
             </motion.a>
             <motion.a 
               href="#portfolio"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-10 py-5 bg-white text-slate-900 font-bold text-lg rounded-full border-2 border-slate-100 shadow-sm hover:border-primary transition-colors"
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              className="px-10 py-5 bg-white text-slate-900 font-bold text-lg rounded-full border-2 border-slate-100 shadow-sm hover:border-primary transition-all transform-gpu"
             >
               View Portfolio
             </motion.a>
@@ -220,23 +220,13 @@ const Hero = () => {
       
       {/* Decorative Elements */}
       <div className="absolute top-1/4 left-10 opacity-20 hidden lg:block">
-        <motion.div animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }}>
+        <motion.div animate={{ rotate: 360 }} transition={{ duration: 25, repeat: Infinity, ease: "linear" }} className="transform-gpu">
           <Palette size={120} className="text-primary" />
         </motion.div>
       </div>
       <div className="absolute bottom-1/4 right-10 opacity-20 hidden lg:block">
-        <motion.div animate={{ y: [0, 50, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}>
+        <motion.div animate={{ y: [0, 40, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="transform-gpu">
           <Youtube size={120} className="text-secondary" />
-        </motion.div>
-      </div>
-      <div className="absolute top-1/3 right-20 opacity-10 hidden lg:block">
-        <motion.div animate={{ x: [-20, 20, -20] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
-          <Layout size={80} className="text-primary" />
-        </motion.div>
-      </div>
-      <div className="absolute bottom-1/3 left-20 opacity-10 hidden lg:block">
-        <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}>
-          <Star size={60} className="text-secondary" />
         </motion.div>
       </div>
     </section>
@@ -249,7 +239,7 @@ const Portfolio = () => {
     return (
       <div className="relative flex overflow-hidden py-3 group">
         <motion.div 
-          className="flex gap-6 whitespace-nowrap"
+          className="flex gap-6 whitespace-nowrap transform-gpu will-change-transform"
           animate={{ x: xValues }}
           transition={{ 
             duration: speed, 
@@ -260,12 +250,13 @@ const Portfolio = () => {
           {[...items, ...items].map((item, index) => (
             <div
               key={`${item.id}-${index}`}
-              className="relative flex-none w-[250px] md:w-[350px] aspect-video overflow-hidden rounded-2xl shadow-lg bg-white group/item"
+              className="relative flex-none w-[250px] md:w-[350px] aspect-video overflow-hidden rounded-2xl shadow-lg bg-white group/item transform-gpu"
             >
               <img 
                 src={item.img} 
                 alt={item.title} 
-                className="w-full h-full object-cover transition-transform duration-500 group-hover/item:scale-110"
+                loading="lazy"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover/item:scale-110"
                 referrerPolicy="no-referrer"
               />
               <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
@@ -285,7 +276,7 @@ const Portfolio = () => {
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 1, ease: "easeOut" }}
           className="text-center"
         >
@@ -295,9 +286,9 @@ const Portfolio = () => {
       </div>
 
       <div className="flex flex-col gap-4">
-        <MarqueeRow items={PORTFOLIO_ITEMS} speed={400} direction="left" />
-        <MarqueeRow items={[...PORTFOLIO_ITEMS].reverse()} speed={450} direction="right" />
-        <MarqueeRow items={[...PORTFOLIO_ITEMS].sort(() => Math.random() - 0.5)} speed={420} direction="left" />
+        <MarqueeRow items={PORTFOLIO_ITEMS.slice(0, 13)} speed={60} direction="left" />
+        <MarqueeRow items={PORTFOLIO_ITEMS.slice(13, 26)} speed={70} direction="right" />
+        <MarqueeRow items={PORTFOLIO_ITEMS.slice(26)} speed={65} direction="left" />
       </div>
     </section>
   );
@@ -309,7 +300,7 @@ const About = () => {
       <motion.div 
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 1, ease: "easeOut" }}
         className="container mx-auto px-6 max-w-4xl"
       >
@@ -320,18 +311,18 @@ const About = () => {
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1.2, ease: "easeOut" }}
-            className="mb-16 relative w-full max-w-lg aspect-square flex items-center justify-center"
+            className="mb-16 relative w-full max-w-lg aspect-square flex items-center justify-center transform-gpu"
           >
             <div className="absolute inset-0 gradient-bg rounded-full blur-3xl opacity-10 animate-pulse"></div>
             
             {/* Floating Design Elements */}
             <motion.div 
               animate={{ rotate: 360 }}
-              transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-0 border-2 border-dashed border-slate-200 rounded-full"
+              transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-0 border-2 border-dashed border-slate-200 rounded-full transform-gpu"
             />
             
-            <div className="relative z-10 grid grid-cols-2 gap-4 p-8 bg-white/40 backdrop-blur-xl rounded-[3rem] border border-white/50 shadow-2xl">
+            <div className="relative z-10 grid grid-cols-2 gap-4 p-8 bg-white/40 backdrop-blur-xl rounded-[3rem] border border-white/50 shadow-2xl transform-gpu">
               <motion.div whileHover={{ y: -5 }} className="p-6 bg-white rounded-3xl shadow-lg flex flex-col items-center gap-2">
                 <Palette className="text-primary" size={32} />
                 <span className="font-bold text-slate-900">Creative</span>
@@ -354,13 +345,13 @@ const About = () => {
             {[...Array(4)].map((_, i) => (
               <motion.div
                 key={i}
-                className="absolute w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-primary"
+                className="absolute w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-primary transform-gpu"
                 animate={{
                   rotate: [0, 360],
                   x: [Math.cos(i * 90 * Math.PI / 180) * 180, Math.cos((i * 90 + 360) * Math.PI / 180) * 180],
                   y: [Math.sin(i * 90 * Math.PI / 180) * 180, Math.sin((i * 90 + 360) * Math.PI / 180) * 180],
                 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
               >
                 <Star size={20} />
               </motion.div>
@@ -408,11 +399,16 @@ const Services = () => {
   ];
 
   return (
-    <section id="services" className="py-24 bg-slate-900 text-white">
+    <section id="services" className="py-24 bg-slate-900 text-white relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+        <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-primary to-transparent"></div>
+        <div className="absolute bottom-0 left-0 w-full h-px bg-linear-to-r from-transparent via-secondary to-transparent"></div>
+      </div>
+      
       <motion.div 
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
+        viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 1 }}
         className="container mx-auto px-6"
       >
@@ -427,11 +423,11 @@ const Services = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.2, duration: 0.8 }}
+              transition={{ delay: index * 0.1, duration: 0.8, ease: "easeOut" }}
               whileHover={{ y: -10, scale: 1.02 }}
-              className="p-8 bg-slate-800/50 rounded-3xl border border-slate-700 hover:border-primary/50 transition-all group"
+              className="p-8 bg-slate-800/50 rounded-3xl border border-slate-700 hover:border-primary/50 transition-all group transform-gpu"
             >
-              <div className="mb-6 p-4 bg-slate-700/50 rounded-2xl w-fit group-hover:scale-110 transition-transform">
+              <div className="mb-6 p-4 bg-slate-700/50 rounded-2xl w-fit group-hover:scale-110 transition-transform transform-gpu">
                 {service.icon}
               </div>
               <h3 className="text-2xl font-bold mb-4">{service.title}</h3>
@@ -519,17 +515,18 @@ const Testimonials = () => {
           <AnimatePresence mode="wait">
             <motion.div
               key={current}
-              initial={{ opacity: 0, x: 100 }}
+              initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -100 }}
-              transition={{ duration: 1, ease: "easeInOut" }} // Slower animation
-              className="absolute inset-0 flex flex-col items-center text-center"
+              exit={{ opacity: 0, x: -50 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-0 flex flex-col items-center text-center transform-gpu"
             >
               <div className="mb-6 relative">
                 <img 
                   src={testimonials[current].avatar} 
                   alt={testimonials[current].name} 
-                  className="w-24 h-24 rounded-full border-4 border-primary/20 p-1 object-cover bg-white"
+                  loading="lazy"
+                  className="w-24 h-24 rounded-full border-4 border-primary/20 p-1 object-cover bg-white transform-gpu"
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute -bottom-2 -right-2 bg-secondary text-white p-1.5 rounded-full shadow-lg">
@@ -557,7 +554,7 @@ const Testimonials = () => {
             <button 
               key={i} 
               onClick={() => setCurrent(i)}
-              className={`w-3 h-3 rounded-full transition-all ${current === i ? 'w-8 bg-primary' : 'bg-slate-200'}`}
+              className={`w-3 h-3 rounded-full transition-all duration-300 ${current === i ? 'w-8 bg-primary' : 'bg-slate-200'}`}
             />
           ))}
         </div>
@@ -801,10 +798,10 @@ const Navbar = () => {
             <motion.a 
               key={item}
               href={`#${item.toLowerCase()}`}
-              initial={{ opacity: 0, y: -20 }}
+              initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 + 0.5 }}
-              className="font-medium hover:text-primary transition-colors relative group"
+              transition={{ delay: i * 0.1 + 0.2, ease: "easeOut" }}
+              className="font-medium hover:text-primary transition-colors relative group transform-gpu"
             >
               {item}
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
@@ -812,10 +809,12 @@ const Navbar = () => {
           ))}
           <motion.a 
             href="#contact" 
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 1 }}
-            className="px-6 py-2 gradient-bg text-white font-bold rounded-full shadow-md shadow-primary/20 hover:scale-105 transition-all"
+            transition={{ delay: 0.6, ease: "easeOut" }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="px-6 py-2 gradient-bg text-white font-bold rounded-full shadow-md shadow-primary/20 transition-all transform-gpu"
           >
             Hire Me
           </motion.a>
@@ -826,25 +825,71 @@ const Navbar = () => {
 };
 
 export default function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      className="relative"
-    >
-      <Navbar />
-      <WhatsAppButton />
-      <main>
-        <Hero />
-        <Portfolio />
-        <About />
-        <Services />
-        <Testimonials />
-        <FAQ />
-        <Contact />
-      </main>
-      <Footer />
-    </motion.div>
+    <div className="bg-white selection:bg-primary selection:text-white overflow-x-hidden">
+      <AnimatePresence mode="wait">
+        {loading ? (
+          <motion.div
+            key="loader"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, scale: 1.1, filter: "blur(10px)" }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center"
+          >
+            <motion.div
+              animate={{ 
+                scale: [1, 1.1, 1],
+                rotate: [0, 5, -5, 0]
+              }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              className="relative"
+            >
+              <img src={LOGO_URL} alt="Loading..." className="w-32 h-32 object-contain drop-shadow-2xl" referrerPolicy="no-referrer" />
+              <motion.div 
+                className="absolute -inset-4 border-2 border-primary/20 rounded-full"
+                animate={{ scale: [1, 1.5], opacity: [1, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: "easeOut" }}
+              />
+            </motion.div>
+            <motion.p 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className="mt-8 font-display font-bold tracking-widest text-slate-400 text-xs uppercase"
+            >
+              Crafting Excellence...
+            </motion.p>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="content"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1 }}
+            className="relative"
+          >
+            <Navbar />
+            <main>
+              <Hero />
+              <Portfolio />
+              <About />
+              <Services />
+              <Testimonials />
+              <FAQ />
+              <Contact />
+            </main>
+            <Footer />
+            <WhatsAppButton />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
